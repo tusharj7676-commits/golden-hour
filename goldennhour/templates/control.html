@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block title %}Control Center{% endblock %}
+
+{% block content %}
+<div class="control-page">
+    <!-- Header -->
+    <div class="page-header">
+        <div class="page-header-left">
+            <h1 class="page-title">Control Center</h1>
+            <span class="page-badge">Command & Monitor</span>
+        </div>
+        <div class="page-header-right">
+            <div class="live-clock" id="live-clock">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span id="clock-time">--:--:--</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="control-grid">
+        <!-- Live Tracking Map -->
+        <div class="control-card grid-map" id="tracking-card">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    Live Tracking
+                </h3>
+                <div class="live-badge" id="tracking-live-badge">
+                    <div class="live-dot"></div>
+                    LIVE
+                </div>
+            </div>
+            <div id="control-map" class="map-view mini-map"></div>
+        </div>
+
+        <!-- Ambulance Status Card -->
+        <div class="control-card grid-status" id="status-card">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="3" width="15" height="13" rx="2"/>
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                        <circle cx="5.5" cy="18.5" r="2.5"/>
+                        <circle cx="18.5" cy="18.5" r="2.5"/>
+                    </svg>
+                    Ambulance Status
+                </h3>
+            </div>
+            <div class="status-details">
+                <div class="status-row">
+                    <span class="status-label">Unit</span>
+                    <span class="status-value" id="ctrl-amb-id">AMB-001</span>
+                </div>
+                <div class="status-row">
+                    <span class="status-label">Driver</span>
+                    <span class="status-value" id="ctrl-driver">Rajesh Kumar</span>
+                </div>
+                <div class="status-row">
+                    <span class="status-label">Status</span>
+                    <span class="status-value">
+                        <span class="status-chip idle" id="ctrl-status-chip">IDLE</span>
+                    </span>
+                </div>
+                <div class="status-row">
+                    <span class="status-label">Speed</span>
+                    <span class="status-value" id="ctrl-speed">— km/h</span>
+                </div>
+                <div class="status-row">
+                    <span class="status-label">ETA</span>
+                    <span class="status-value" id="ctrl-eta">—</span>
+                </div>
+            </div>
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span>Route Progress</span>
+                    <span id="ctrl-progress-pct">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="ctrl-progress-bar" style="width:0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Corridor Status Card -->
+        <div class="control-card grid-corridor" id="corridor-card-ctrl">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="2" y1="12" x2="22" y2="12"/>
+                        <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10"/>
+                    </svg>
+                    Corridor Status
+                </h3>
+            </div>
+            <div class="corridor-display" id="ctrl-corridor-display">
+                <div class="corridor-icon-large inactive" id="ctrl-corridor-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                </div>
+                <span class="corridor-status-text" id="ctrl-corridor-text">INACTIVE</span>
+                <span class="corridor-sub" id="ctrl-corridor-sub">No active corridor</span>
+            </div>
+        </div>
+
+        <!-- Hospital Overview Card -->
+        <div class="control-card grid-hospitals" id="hospitals-card-ctrl">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 21h18"/>
+                        <path d="M5 21V7l7-4 7 4v14"/>
+                        <line x1="12" y1="7" x2="12" y2="13"/>
+                        <line x1="9" y1="10" x2="15" y2="10"/>
+                    </svg>
+                    Hospitals
+                </h3>
+            </div>
+            <div class="hospital-list-compact" id="ctrl-hospital-list">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Alerts Timeline -->
+        <div class="control-card grid-alerts" id="alerts-card-ctrl">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 01-3.46 0"/>
+                    </svg>
+                    Event Timeline
+                </h3>
+            </div>
+            <div class="alerts-timeline" id="ctrl-alerts-timeline">
+                <div class="timeline-empty">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <span>No events yet</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/control.js') }}"></script>
+{% endblock %}

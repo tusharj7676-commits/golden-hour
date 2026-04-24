@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+
+{% block content %}
+<div class="landing-page">
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="hero-bg-grid"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <div class="badge-dot pulse"></div>
+                <span>Emergency Response System</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line">Golden</span>
+                <span class="title-line accent">Hour</span>
+            </h1>
+            <p class="hero-subtitle">
+                Smart Ambulance Routing & Green Corridor System — 
+                optimizing emergency response with real-time traffic intelligence 
+                and virtual corridor management.
+            </p>
+            <div class="hero-actions">
+                <a href="/driver" class="btn btn-primary btn-lg" id="btn-launch-driver">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                    Launch Driver Panel
+                </a>
+                <a href="/control" class="btn btn-outline btn-lg" id="btn-launch-control">
+                    Open Control Center
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Row -->
+    <section class="stats-section" id="stats">
+        <div class="stat-card" id="stat-response">
+            <div class="stat-icon green">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+            </div>
+            <div class="stat-info">
+                <span class="stat-value">4.2<small>min</small></span>
+                <span class="stat-label">Avg Response Time</span>
+            </div>
+        </div>
+        <div class="stat-card" id="stat-saved">
+            <div class="stat-icon blue">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                    <polyline points="17 6 23 6 23 12"/>
+                </svg>
+            </div>
+            <div class="stat-info">
+                <span class="stat-value">37<small>%</small></span>
+                <span class="stat-label">Time Saved</span>
+            </div>
+        </div>
+        <div class="stat-card" id="stat-corridors">
+            <div class="stat-icon green">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+            </div>
+            <div class="stat-info">
+                <span class="stat-value">128</span>
+                <span class="stat-label">Corridors Activated</span>
+            </div>
+        </div>
+        <div class="stat-card" id="stat-hospitals">
+            <div class="stat-icon blue">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 21h18"/>
+                    <path d="M5 21V7l7-4 7 4v14"/>
+                    <line x1="12" y1="7" x2="12" y2="13"/>
+                    <line x1="9" y1="10" x2="15" y2="10"/>
+                </svg>
+            </div>
+            <div class="stat-info">
+                <span class="stat-value">5</span>
+                <span class="stat-label">Hospitals Connected</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Cards -->
+    <section class="features-section" id="features">
+        <h2 class="section-title">System Modules</h2>
+        <div class="features-grid">
+            <a href="/driver" class="feature-card" id="feature-driver">
+                <div class="feature-icon-wrap green">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="1" y="3" width="15" height="13" rx="2"/>
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                        <circle cx="5.5" cy="18.5" r="2.5"/>
+                        <circle cx="18.5" cy="18.5" r="2.5"/>
+                    </svg>
+                </div>
+                <h3>Driver Dashboard</h3>
+                <p>Start emergencies, view optimized routes, activate green corridors, and track live ETA on an interactive map.</p>
+                <span class="feature-link">Open Panel →</span>
+            </a>
+
+            <a href="/hospital" class="feature-card" id="feature-hospital">
+                <div class="feature-icon-wrap blue">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M3 21h18"/>
+                        <path d="M5 21V7l7-4 7 4v14"/>
+                        <path d="M9 21v-4h6v4"/>
+                        <line x1="12" y1="7" x2="12" y2="13"/>
+                        <line x1="9" y1="10" x2="15" y2="10"/>
+                    </svg>
+                </div>
+                <h3>Hospital Coordination</h3>
+                <p>Monitor bed availability, receive incoming alerts, auto-select nearest hospital, and prepare for patient arrival.</p>
+                <span class="feature-link">Open Panel →</span>
+            </a>
+
+            <a href="/control" class="feature-card" id="feature-control">
+                <div class="feature-icon-wrap green">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="2" y="3" width="20" height="14" rx="2"/>
+                        <line x1="8" y1="21" x2="16" y2="21"/>
+                        <line x1="12" y1="17" x2="12" y2="21"/>
+                    </svg>
+                </div>
+                <h3>Control Center</h3>
+                <p>Full situational awareness with live tracking, route progress, alert timeline, and hospital status overview.</p>
+                <span class="feature-link">Open Panel →</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- System Info Footer -->
+    <footer class="landing-footer" id="landing-footer">
+        <div class="footer-info">
+            <span>Golden Hour v1.0</span>
+            <span class="footer-sep">·</span>
+            <span>Smart City Emergency Response</span>
+            <span class="footer-sep">·</span>
+            <span>Simulation Mode</span>
+        </div>
+    </footer>
+</div>
+{% endblock %}

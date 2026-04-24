@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Hospital Panel{% endblock %}
+
+{% block content %}
+<div class="hospital-page">
+    <!-- Header -->
+    <div class="page-header">
+        <div class="page-header-left">
+            <h1 class="page-title">Hospital Coordination</h1>
+            <span class="page-badge blue">5 Hospitals Connected</span>
+        </div>
+        <div class="page-header-right">
+            <div class="incoming-alert" id="incoming-alert" style="display:none;">
+                <div class="alert-pulse-ring"></div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M13.73 21a2 2 0 01-3.46 0"/>
+                </svg>
+                <span>INCOMING AMBULANCE</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ambulance Info Banner -->
+    <div class="ambulance-banner" id="ambulance-banner" style="display:none;">
+        <div class="banner-content">
+            <div class="banner-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="3" width="15" height="13" rx="2"/>
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                    <circle cx="5.5" cy="18.5" r="2.5"/>
+                    <circle cx="18.5" cy="18.5" r="2.5"/>
+                </svg>
+            </div>
+            <div class="banner-info">
+                <span class="banner-title">AMB-001 En Route</span>
+                <span class="banner-detail">Driver: Rajesh Kumar · Patient: Critical — Road Accident</span>
+            </div>
+            <div class="banner-stats">
+                <div class="banner-stat">
+                    <span class="banner-stat-value" id="banner-eta">—</span>
+                    <span class="banner-stat-label">ETA</span>
+                </div>
+                <div class="banner-stat">
+                    <span class="banner-stat-value" id="banner-distance">—</span>
+                    <span class="banner-stat-label">Distance</span>
+                </div>
+            </div>
+        </div>
+        <div class="banner-progress">
+            <div class="banner-progress-bar" id="banner-progress-bar" style="width:0%"></div>
+        </div>
+    </div>
+
+    <!-- Hospital Grid -->
+    <div class="hospital-grid" id="hospital-grid">
+        <!-- Populated by JS -->
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/hospital.js') }}"></script>
+{% endblock %}
